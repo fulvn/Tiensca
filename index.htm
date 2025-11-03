@@ -1,0 +1,201 @@
+		<!doctype html>
+		<html lang="fr">
+	<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Doigt d’honneur</title>
+  <meta name="description" content="Page affichant un doigt d’honneur (🖕) – démonstration." />
+  <style>
+    :root {
+      --bg: #0f0f12;
+      --fg: #e9e9ee;
+      --muted: #a7a7b4;
+      --card: #17171c;
+      --border: #2b2b33;
+      --accent: #6e6ef7;
+    }
+    :root.light {
+      --bg: #fafbfe;
+      --fg: #0e0f12;
+      --muted: #5a5a66;
+      --card: #ffffff;
+      --border: #e6e6ef;
+      --accent: #4b4be7;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      background: radial-gradient(1200px 800px at 70% -10%, rgba(110,110,247,0.18), transparent) var(--bg);
+      color: var(--fg);
+      font: 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Noto Sans", "Helvetica Neue", Arial, "Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol";
+      display: grid;
+      place-items: center;
+      padding: 2rem;
+    }
+    .card {
+      width: min(680px, 100%);
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 16px;
+      padding: 1.25rem 1.25rem 1.5rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    h1 {
+      font-size: clamp(1.1rem, 1.6vw + 0.6rem, 1.6rem);
+      margin: 0;
+      letter-spacing: .2px;
+    }
+    .muted { color: var(--muted); font-size: .95rem; }
+    .art-wrap {
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      background:
+        radial-gradient(400px 200px at 50% 0%, rgba(110,110,247,0.06), transparent),
+        linear-gradient(0deg, rgba(255,255,255,0.02), rgba(255,255,255,0.02));
+    }
+    svg { width: min(420px, 90vw); height: auto; display: block; }
+    .row {
+      display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; justify-content: space-between;
+      margin-top: 1rem;
+    }
+    button, a.button {
+      appearance: none; border: 1px solid var(--border); background: transparent; color: var(--fg);
+      padding: .6rem .9rem; border-radius: 10px; cursor: pointer; font-weight: 600; text-decoration: none;
+    }
+    button:hover, a.button:hover { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(110,110,247,0.18) inset; }
+    .right { margin-left: auto; display: inline-flex; gap: .6rem; }
+    footer { margin-top: .8rem; text-align: center; color: var(--muted); font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <main class="card" role="main">
+    <header>
+      <div>
+        <h1>Doigt d’honneur</h1>
+        <div class="muted">Affichage d’une icône <span aria-hidden="true">🖕</span> (contenu explicite).</div>
+      </div>
+      <div class="right">
+        <button id="themeBtn" type="button" aria-label="Basculer clair/sombre">Mode sombre</button>
+        <a id="dlBtn" class="button" href="#" download="doigt-honneur.svg" aria-label="Télécharger l'image SVG">Télécharger SVG</a>
+      </div>
+    </header>
+
+    <!-- L’illustration est un SVG autonome (considéré comme une image).
+         Il dessine un rond dégradé avec un grand emoji 🖕 centré. -->
+    <div class="art-wrap">
+      <svg id="art" viewBox="0 0 1000 1000" role="img" aria-labelledby="title desc">
+        <title id="title">Doigt d’honneur</title>
+        <desc id="desc">Illustration minimaliste : un disque dégradé au centre avec un emoji « 🖕 » signifiant le geste du doigt d’honneur.</desc>
+        <defs>
+          <radialGradient id="g" cx="50%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#ffdca8"/>
+            <stop offset="55%" stop-color="#ffc28a"/>
+            <stop offset="100%" stop-color="#f2a56f"/>
+          </radialGradient>
+          <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+            <feDropShadow dx="0" dy="18" stdDeviation="24" flood-opacity=".35"/>
+          </filter>
+        </defs>
+        <rect width="100%" height="100%" fill="transparent"/>
+        <circle cx="500" cy="500" r="360" fill="url(#g)" filter="url(#shadow)"/>
+        <!-- L’emoji en texte (rendu dépend de la police du système) -->
+        <text x="50%" y="56%" text-anchor="middle" dominant-baseline="middle"
+              font-size="420" font-family="Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, EmojiOne Color, sans-serif">
+          🖕
+        </text>
+      </svg>
+    </div>
+
+    <div class="row">
+      <span class="muted">SVG vectoriel, net à toute taille.</span>
+      <div class="right">
+        <button id="pngBtn" type="button" aria-label="Exporter en PNG">Exporter en PNG</button>
+      </div>
+    </div>
+
+    <footer>
+      <small>Astuce : changez la taille en modifiant l’attribut <code>font-size</code> du texte dans le SVG.</small>
+    </footer>
+  </main>
+
+  <script>
+    // Thème clair/sombre persisté
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('themeBtn');
+    const dlBtn = document.getElementById('dlBtn');
+    const svgEl = document.getElementById('art');
+    const pngBtn = document.getElementById('pngBtn');
+
+    const applyTheme = (mode) => {
+      if (mode === 'light') {
+        root.classList.add('light');
+        themeBtn.textContent = 'Mode clair';
+      } else {
+        root.classList.remove('light');
+        themeBtn.textContent = 'Mode sombre';
+      }
+      localStorage.setItem('theme', mode);
+    };
+
+    // Init
+    applyTheme(localStorage.getItem('theme') || 'dark');
+
+    themeBtn.addEventListener('click', () => {
+      const next = root.classList.contains('light') ? 'dark' : 'light';
+      applyTheme(next);
+    });
+
+    // Téléchargement direct du SVG (serialize)
+    const serializeSVG = (svg) => {
+      const clone = svg.cloneNode(true);
+      // Ajoute l'espace de noms si manquant
+      clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      const xml = new XMLSerializer().serializeToString(clone);
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(xml);
+    };
+
+    const refreshDownloadHref = () => {
+      dlBtn.href = serializeSVG(svgEl);
+    };
+    refreshDownloadHref();
+
+    // Export PNG via canvas
+    pngBtn.addEventListener('click', async () => {
+      const dataUrl = serializeSVG(svgEl);
+      const img = new Image();
+      img.decoding = 'async';
+      img.onload = () => {
+        // Taille de sortie (peut être ajustée)
+        const scale = 2; // 2x pour bonne netteté
+        const w = svgEl.viewBox.baseVal.width || 1000;
+        const h = svgEl.viewBox.baseVal.height || 1000;
+        const canvas = document.createElement('canvas');
+        canvas.width = w * scale;
+        canvas.height = h * scale;
+        const ctx = canvas.getContext('2d');
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        canvas.toBlob((blob) => {
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'doigt-honneur.png';
+          a.click();
+          URL.revokeObjectURL(a.href);
+        }, 'image/png');
+      };
+      img.src = dataUrl;
+    });
+  </script>
+</body>
+	</html>
